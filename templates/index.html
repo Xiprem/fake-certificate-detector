@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake Certificate Detector</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="seal" aria-hidden="true"></span>
+    <span class="brand-name">Fake Certificate Detector</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="intro">
+    <h1>Is this internship certificate real?</h1>
+    <p>Upload a certificate image or PDF. You get a verdict and the evidence behind it, so you can judge for yourself.</p>
+  </section>
+
+  <div class="workspace">
+
+    <section class="panel specimen" aria-label="Upload a certificate">
+      <form id="upload-form" novalidate>
+        <label id="dropzone" class="dropzone" for="certificate">
+          <input class="sr-only" type="file" id="certificate" name="certificate"
+                 accept=".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf">
+
+          <div class="dz-empty" id="dz-empty">
+            <svg class="dz-icon" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 6h14l8 8v26a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+              <path d="M28 6v8h8"/>
+              <path d="M24 35V23"/>
+              <path d="M19 28l5-5 5 5"/>
+            </svg>
+            <p class="dz-title">Drop a certificate here</p>
+            <p class="dz-hint">or click to browse. PNG, JPG, WEBP or PDF, up to 12 MB.</p>
+          </div>
+
+          <div class="dz-preview" id="dz-preview" hidden>
+            <img id="preview-img" alt="Preview of the uploaded certificate" hidden>
+            <div class="pdf-card" id="preview-pdf" hidden>
+              <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 6h14l8 8v26a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+                <path d="M28 6v8h8"/>
+                <path d="M18 26h12M18 31h12M18 36h8"/>
+              </svg>
+              <p>PDF selected. Preview isn't shown, but it will be checked.</p>
+            </div>
+            <div class="scan" id="scan" aria-hidden="true"></div>
+          </div>
+        </label>
+
+        <div class="file-row" id="file-row" hidden>
+          <span class="file-name" id="file-name"></span>
+          <span class="file-size" id="file-size"></span>
+          <button type="button" class="linkbtn" id="clear-btn">Remove</button>
+        </div>
+
+        <button type="submit" class="primary" id="submit-btn" disabled>Check certificate</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel findings" id="findings" aria-label="Results">
+
+      <div id="empty-state">
+        <h2>What gets checked</h2>
+        <p class="lead">Four checks each give a score. The scores combine into one verdict.</p>
+        <dl class="checks">
+          <div>
+            <dt>Edit traces</dt>
+            <dd>Finds areas that were saved differently from the rest of the image.</dd>
+          </div>
+          <div>
+            <dt>Duplicated parts</dt>
+            <dd>Spots a seal or signature copied to a second place on the page.</dd>
+          </div>
+          <div>
+            <dt>File history</dt>
+            <dd>Looks for editing software or AI tools named inside the file.</dd>
+          </div>
+          <div>
+            <dt>Wording and fields</dt>
+            <dd>Checks for missing details and stock phrases common in AI-written certificates.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div id="result" hidden></div>
+
+      <div class="error" id="error" role="alert" hidden></div>
+
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Uploaded files are deleted as soon as the analysis finishes.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
